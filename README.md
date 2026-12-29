@@ -24,7 +24,7 @@ For a typical Eurorack gate input, this should be the same as the input
 (though always with a 5V high state).  The four outputs for this gate are
 outputs 1, 2, 3, and 4 on the module, respectively.
 
-## The Co-gate
+### The Co-gate
 
 The second gate is what I'm calling a "co-gate."  For relatively simple inputs,
 you can think of the relationship between the first gate (the gate) and co-gate
@@ -42,13 +42,14 @@ co-gate will reliably produce the expected 90 degree shift.  With pulse waves
 (or other inputs that produce a pulse wave at the gate output), the co-gate
 will, perhaps surprisingly, still be a square wave.  To see this, consider $t$,
 representing the full cycle time, and $p$ representing the pulse high time. The
-pulse low time is then $t -p$.  The co-gate will go high at $c = p / 2$.  It
-will go low at $d = p + (t - p) / 2$.  The time it spends high is then:
+pulse low time starts after $p$ and then lasts for $t - p$.  The co-gate will
+go high at $c = p/2$.  It will go low at $d = p + (t - p)/2$.
+The time it spends high is then:
 ```math
 \begin{aligned}
-	d - c &= p + (t - p) / 2 - p / 2 \\
-		  &= p + t/2 - p/2 - p/2 \\
-		  &= p + t/2 - p \\
+	d - c &= (p + \frac{t - p}{2}) - (\frac{p}{2}) \\
+		  &= p + \frac{t}{2} - \frac{p}{2} - \frac{p}{2} \\
+		  &= p + \frac{t}{2} - p \\
 		  &= t/2
 \end{aligned}
 ```
@@ -63,7 +64,7 @@ However, with more complex waveforms, or inputs that change frequency over time,
 the estimated cycle time will often be wrong and the co-gate outputs will have a
 more unstable character.
 
-### Trigger outputs
+### The Triggers
 
 At sub-audio frequencies, the trigger outputs will all provide a 10ms trigger.
 As the input approaches audio rate, the trigger time will decrease to about one
